@@ -24,7 +24,8 @@ export const THEMES = [
 ];
 export const MAX_SCREENS = 10;
 
-export const uid = () => crypto.randomUUID();
+// crypto.randomUUID gibt es nur in sicheren Kontexten, die Mac-App lädt die Oberfläche über ein eigenes Schema.
+export const uid = () => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
 export const outputById = (id) => OUTPUTS.find((o) => o.id === id) || OUTPUTS[0];
 export function outputSize(out, orientation) {
   return out.fixed || orientation === 'portrait' ? [out.w, out.h] : [out.h, out.w];

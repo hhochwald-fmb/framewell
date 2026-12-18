@@ -40,7 +40,8 @@ const PAGES = {
 const textPage = (title, text) => app.replaceChildren(h('main', { class: 'home text' }, h('header', {}, h('h1', {}, title), h('button', { onclick: () => go('#/') }, 'Zurück')), h('div', { class: 'prose' }, text || 'Kein Text hinterlegt.')));
 
 export async function route() {
-  if (!info.version || !me) take(await call('/api/state'));
+  if (!info.version || (!me && !info.local)) take(await call('/api/state'));
+  if (info.local) return showHome(); // Mac-App: keine Konten
   const [, page = '', arg = ''] = location.hash.split('/');
   if (page === 'datenschutz') return textPage('Datenschutz', info.privacy);
   if (page === 'impressum') return textPage('Impressum', info.imprint);
@@ -66,7 +67,9 @@ whenExpired(() => {
   return renewing;
 });
 
+export const isLocal = () => info.local === true;
 export function userBar() {
+  if (info.local) return null;
   return h('nav', { class: 'row' }, me.role === 'admin' && h('button', { onclick: () => go('#/admin') }, 'Administration', info.pending > 0 && h('span', { class: 'badge', title: 'Offene Anfragen' }, String(info.pending))),
     h('button', { onclick: () => go('#/account') }, me.name), h('button', { onclick: guard(logout) }, 'Abmelden'));
 }

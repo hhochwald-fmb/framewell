@@ -71,16 +71,32 @@ function fitShot(ctx, img, x, y, w, h, fit, turn) {
 }
 function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); }
 
-export const canBlur = typeof OffscreenCanvas !== 'undefined' && 'filter' in (new OffscreenCanvas(1, 1).getContext('2d') || {});
+const hasFilter = typeof OffscreenCanvas !== 'undefined' && 'filter' in (new OffscreenCanvas(1, 1).getContext('2d') || {});
+// Ersatz für ctx.filter (fehlt in Safari/WebKit): schrittweise verkleinern und wieder vergrößern.
+function soften(paint, w, h, radius) {
+  const make = (cw, ch) => { const c = new OffscreenCanvas(Math.max(1, Math.round(cw)), Math.max(1, Math.round(ch))), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return [c, x]; };
+  let [cur, x] = make(w, h); paint(x);
+  const sizes = [[cur.width, cur.height]], steps = Math.max(1, Math.round(Math.log2(Math.max(2, radius))));
+  const to = (cw, ch) => { const [c, y] = make(cw, ch); y.drawImage(cur, 0, 0, c.width, c.height); cur = c; };
+  for (let i = 0; i < steps; i++) { to(cur.width / 2, cur.height / 2); sizes.push([cur.width, cur.height]); }
+  for (let i = sizes.length - 2; i >= 0; i--) to(...sizes[i]);
+  return cur;
+}
 // Hintergrundbild: füllt die Fläche; px/py wählen den Ausschnitt, zoom vergrößert, dim dunkelt ab.
 function drawPhoto(ctx, bg, img, x, w, h, scale) {
-  const blur = canBlur ? (bg.blur || 0) * h * 0.03 : 0, pad = blur * 2.5; // Überstand, damit die Ränder nicht ausbleichen
+  const blur = (bg.blur || 0) * h * 0.03, pad = blur * 2.5; // Überstand, damit die Ränder nicht ausbleichen
   const k = Math.max((w + 2 * pad) / img.naturalWidth, (h + 2 * pad) / img.naturalHeight) * (bg.zoom || 1);
   const iw = img.naturalWidth * k, ih = img.naturalHeight * k;
   ctx.save();
   ctx.beginPath(); ctx.rect(x, 0, w, h); ctx.clip();
-  if (blur) ctx.filter = `blur(${blur * scale}px)`;
-  ctx.drawImage(img, x - pad - (iw - w - 2 * pad) * (bg.px ?? 0.5), -pad - (ih - h - 2 * pad) * (bg.py ?? 0.5), iw, ih);
+  const ix = x - pad - (iw - w - 2 * pad) * (bg.px ?? 0.5), iy = -pad - (ih - h - 2 * pad) * (bg.py ?? 0.5);
+  if (blur && !hasFilter) {
+    const soft = soften((c) => { c.scale(scale, scale); c.drawImage(img, ix - x + pad, iy + pad, iw, ih); }, (w + 2 * pad) * scale, (h + 2 * pad) * scale, blur * scale);
+    ctx.drawImage(soft, x - pad, -pad, w + 2 * pad, h + 2 * pad);
+  } else {
+    if (blur) ctx.filter = `blur(${blur * scale}px)`;
+    ctx.drawImage(img, ix, iy, iw, ih);
+  }
   ctx.restore();
   if (bg.dim) { ctx.fillStyle = `rgba(0,0,0,${bg.dim})`; ctx.fillRect(x, 0, w, h); }
 }
@@ -220,19 +236,20 @@ function outline(ctx, project, g, z) {
     for (let i = 0; i <= 10; i++) { const a = ((a0 + i * 9) * Math.PI) / 180; ctx.lineTo(...project(cx + r * Math.cos(a), cy + r * Math.sin(a), z)); }
   ctx.closePath();
 }
-function triangle(ctx, src, s, d) {
+function triangle(ctx, src, s, d, grow) {
   const [x0, y0, x1, y1, x2, y2] = s, [[u0, v0], [u1, v1], [u2, v2]] = d;
   const det = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
   const a = ((u1 - u0) * (y2 - y0) - (u2 - u0) * (y1 - y0)) / det, c = ((u2 - u0) * (x1 - x0) - (u1 - u0) * (x2 - x0)) / det;
   const b = ((v1 - v0) * (y2 - y0) - (v2 - v0) * (y1 - y0)) / det, e = ((v2 - v0) * (x1 - x0) - (v1 - v0) * (x2 - x0)) / det;
   const mx = (u0 + u1 + u2) / 3, my = (v0 + v1 + v2) / 3;
   ctx.save(); ctx.beginPath();
-  for (const [u, v] of d) { const q = Math.hypot(u - mx, v - my) || 1; ctx.lineTo(u + ((u - mx) / q) * 1.2, v + ((v - my) / q) * 1.2); } // Überlappung gegen Nähte
+  for (const [u, v] of d) { const q = Math.hypot(u - mx, v - my) || 1; ctx.lineTo(u + ((u - mx) / q) * grow, v + ((v - my) / q) * grow); } // Überlappung gegen Nähte
   ctx.closePath(); ctx.clip();
   ctx.transform(a, b, c, e, u0 - a * x0 - c * y0, v0 - b * x0 - e * y0);
   // Nur den benötigten Ausschnitt zeichnen, sonst wird der Export sehr langsam.
-  const ox = Math.max(0, Math.floor(Math.min(x0, x1, x2)) - 3), oy = Math.max(0, Math.floor(Math.min(y0, y1, y2)) - 3);
-  const ow = Math.min(src.width, Math.ceil(Math.max(x0, x1, x2)) + 3) - ox, oh = Math.min(src.height, Math.ceil(Math.max(y0, y1, y2)) + 3) - oy;
+  const pad = 8; // Platz für die Überlappung
+  const ox = Math.max(0, Math.floor(Math.min(x0, x1, x2)) - 3 - pad), oy = Math.max(0, Math.floor(Math.min(y0, y1, y2)) - 3 - pad);
+  const ow = Math.min(src.width, Math.ceil(Math.max(x0, x1, x2)) + 3 + pad) - ox, oh = Math.min(src.height, Math.ceil(Math.max(y0, y1, y2)) + 3 + pad) - oy;
   ctx.drawImage(src, ox, oy, ow, oh, ox, oy, ow, oh); ctx.restore();
 }
 function drawDevice(ctx, l, project, locale, outFamily, w, h, scale, quality) {
@@ -261,8 +278,8 @@ function drawDevice(ctx, l, project, locale, outFamily, w, h, scale, quality) {
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const X = [(i * cw) / n, ((i + 1) * cw) / n], Y = [(j * ch) / n, ((j + 1) * ch) / n];
     const P = (a, b) => pr((X[a] / cw - 0.5) * g.w, (Y[b] / ch - 0.5) * g.h);
-    triangle(ctx, off, [X[0], Y[0], X[1], Y[0], X[1], Y[1]], [P(0, 0), P(1, 0), P(1, 1)]);
-    triangle(ctx, off, [X[0], Y[0], X[1], Y[1], X[0], Y[1]], [P(0, 0), P(1, 1), P(0, 1)]);
+    triangle(ctx, off, [X[0], Y[0], X[1], Y[0], X[1], Y[1]], [P(0, 0), P(1, 0), P(1, 1)], 3 / scale);
+    triangle(ctx, off, [X[0], Y[0], X[1], Y[1], X[0], Y[1]], [P(0, 0), P(1, 1), P(0, 1)], 3 / scale);
   }
   ctx.restore();
 }

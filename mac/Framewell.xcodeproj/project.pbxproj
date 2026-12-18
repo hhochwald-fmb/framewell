@@ -1,0 +1,479 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0855901B81513D453FE38B9C /* ProjectStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839C4CC261EF54514B90F779 /* ProjectStoreTests.swift */; };
+		0C058C187C66331FF77D36B2 /* EditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DE7C9D19EA3121860CC710C /* EditorTests.swift */; };
+		10656865E954DD30A384AB47 /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AF67B34FD9B0D4AEE0C439 /* ProjectStore.swift */; };
+		27F55A6208C9FBE3633B2223 /* Exporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2560D7C2C4AA24EFE1470C5D /* Exporter.swift */; };
+		49CCA32B6FB9BD97BA11A132 /* FramewellApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB141DA08F33F336DFAE1C3 /* FramewellApp.swift */; };
+		8ED70A2E52E71376234D402B /* ApiRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EE3596F2E0F47164EF504DF /* ApiRouter.swift */; };
+		AF5DF17898B50584DD8CE2EE /* Editor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91F3AB2B0E191F57AD972124 /* Editor.swift */; };
+		BCDF5FCCE8E39593AF914B3E /* public in Resources */ = {isa = PBXBuildFile; fileRef = B6FFE17FAD509D174641CA07 /* public */; };
+		C51C8A78B23F60E41FB5A4A8 /* EditorTests.js in Resources */ = {isa = PBXBuildFile; fileRef = 541BAF218137238E6C68CB16 /* EditorTests.js */; };
+		CC93F3F8CDF1A4E0AFA18555 /* SchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D790271639BA92DEF7A5F13C /* SchemeHandler.swift */; };
+		E6EB4BD9DDFE776C62DA9400 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A847EDDFD2B81986FB56A019 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		20F40FD54CA7C4669DC93A91 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 12D6E80191173C3A9166C840 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BA3C42C584E4DEA451EBCC2;
+			remoteInfo = Framewell;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		10B71D7D8C36AA2A88D3492F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		175768CCCBC8D92FB7EC8066 /* FramewellTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FramewellTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1EE3596F2E0F47164EF504DF /* ApiRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiRouter.swift; sourceTree = "<group>"; };
+		2560D7C2C4AA24EFE1470C5D /* Exporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exporter.swift; sourceTree = "<group>"; };
+		541BAF218137238E6C68CB16 /* EditorTests.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = EditorTests.js; sourceTree = "<group>"; };
+		6DB141DA08F33F336DFAE1C3 /* FramewellApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FramewellApp.swift; sourceTree = "<group>"; };
+		839C4CC261EF54514B90F779 /* ProjectStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStoreTests.swift; sourceTree = "<group>"; };
+		8DE7C9D19EA3121860CC710C /* EditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorTests.swift; sourceTree = "<group>"; };
+		91F3AB2B0E191F57AD972124 /* Editor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Editor.swift; sourceTree = "<group>"; };
+		97AF67B34FD9B0D4AEE0C439 /* ProjectStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStore.swift; sourceTree = "<group>"; };
+		A847EDDFD2B81986FB56A019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B6FFE17FAD509D174641CA07 /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; name = public; path = ../public; sourceTree = SOURCE_ROOT; };
+		B8AE817917A9F2BEE93AC3A0 /* Framewell.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Framewell.entitlements; sourceTree = "<group>"; };
+		D790271639BA92DEF7A5F13C /* SchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemeHandler.swift; sourceTree = "<group>"; };
+		E5504F41031B1CD589C56DD0 /* Framewell.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Framewell.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		01CFAF52CB675CCC0C0ECD4F /* Framewell */ = {
+			isa = PBXGroup;
+			children = (
+				1EE3596F2E0F47164EF504DF /* ApiRouter.swift */,
+				A847EDDFD2B81986FB56A019 /* Assets.xcassets */,
+				91F3AB2B0E191F57AD972124 /* Editor.swift */,
+				2560D7C2C4AA24EFE1470C5D /* Exporter.swift */,
+				B8AE817917A9F2BEE93AC3A0 /* Framewell.entitlements */,
+				6DB141DA08F33F336DFAE1C3 /* FramewellApp.swift */,
+				10B71D7D8C36AA2A88D3492F /* Info.plist */,
+				97AF67B34FD9B0D4AEE0C439 /* ProjectStore.swift */,
+				D790271639BA92DEF7A5F13C /* SchemeHandler.swift */,
+			);
+			path = Framewell;
+			sourceTree = "<group>";
+		};
+		5B50C4EB8E7845824481E77B /* FramewellTests */ = {
+			isa = PBXGroup;
+			children = (
+				541BAF218137238E6C68CB16 /* EditorTests.js */,
+				8DE7C9D19EA3121860CC710C /* EditorTests.swift */,
+				839C4CC261EF54514B90F779 /* ProjectStoreTests.swift */,
+			);
+			path = FramewellTests;
+			sourceTree = "<group>";
+		};
+		8322510493798C8F5E2D6E53 = {
+			isa = PBXGroup;
+			children = (
+				B6FFE17FAD509D174641CA07 /* public */,
+				01CFAF52CB675CCC0C0ECD4F /* Framewell */,
+				5B50C4EB8E7845824481E77B /* FramewellTests */,
+				F99C614D635A1A7340BC1547 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F99C614D635A1A7340BC1547 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E5504F41031B1CD589C56DD0 /* Framewell.app */,
+				175768CCCBC8D92FB7EC8066 /* FramewellTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1BA3C42C584E4DEA451EBCC2 /* Framewell */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21FB90AB177C9911E6FBAB03 /* Build configuration list for PBXNativeTarget "Framewell" */;
+			buildPhases = (
+				BC0F527AFB6C962FEFEFA38C /* Sources */,
+				FE5916B08763DB8F994FBC20 /* Resources */,
+				4F67829E360A36E05F9765F2 /* SwiftLint */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Framewell;
+			packageProductDependencies = (
+			);
+			productName = Framewell;
+			productReference = E5504F41031B1CD589C56DD0 /* Framewell.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BE3F885B05E165B3ED8124BF /* FramewellTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FFD5E188B7BE0A8C646B92F6 /* Build configuration list for PBXNativeTarget "FramewellTests" */;
+			buildPhases = (
+				DEC0EFE5158B6069883780BD /* Sources */,
+				26619DE9F4AB217733B5A641 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CE64DA40446C69D59FAFC789 /* PBXTargetDependency */,
+			);
+			name = FramewellTests;
+			packageProductDependencies = (
+			);
+			productName = FramewellTests;
+			productReference = 175768CCCBC8D92FB7EC8066 /* FramewellTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		12D6E80191173C3A9166C840 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1BA3C42C584E4DEA451EBCC2 = {
+						DevelopmentTeam = 92TY4G7V4Z;
+					};
+					BE3F885B05E165B3ED8124BF = {
+						DevelopmentTeam = 92TY4G7V4Z;
+					};
+				};
+			};
+			buildConfigurationList = 651165E6213A76B65E64FAF5 /* Build configuration list for PBXProject "Framewell" */;
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				de,
+			);
+			mainGroup = 8322510493798C8F5E2D6E53;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F99C614D635A1A7340BC1547 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1BA3C42C584E4DEA451EBCC2 /* Framewell */,
+				BE3F885B05E165B3ED8124BF /* FramewellTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		26619DE9F4AB217733B5A641 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C51C8A78B23F60E41FB5A4A8 /* EditorTests.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE5916B08763DB8F994FBC20 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E6EB4BD9DDFE776C62DA9400 /* Assets.xcassets in Resources */,
+				BCDF5FCCE8E39593AF914B3E /* public in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		4F67829E360A36E05F9765F2 /* SwiftLint */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = SwiftLint;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Xcode build scripts don't inherit the shell PATH, so add Homebrew (Apple Silicon + Intel).\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\nif command -v swiftlint >/dev/null 2>&1; then\n  cd \"$SRCROOT\" && swiftlint lint --quiet\nelse\n  echo \"warning: SwiftLint nicht installiert - brew install swiftlint\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BC0F527AFB6C962FEFEFA38C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8ED70A2E52E71376234D402B /* ApiRouter.swift in Sources */,
+				AF5DF17898B50584DD8CE2EE /* Editor.swift in Sources */,
+				27F55A6208C9FBE3633B2223 /* Exporter.swift in Sources */,
+				49CCA32B6FB9BD97BA11A132 /* FramewellApp.swift in Sources */,
+				10656865E954DD30A384AB47 /* ProjectStore.swift in Sources */,
+				CC93F3F8CDF1A4E0AFA18555 /* SchemeHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DEC0EFE5158B6069883780BD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C058C187C66331FF77D36B2 /* EditorTests.swift in Sources */,
+				0855901B81513D453FE38B9C /* ProjectStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CE64DA40446C69D59FAFC789 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BA3C42C584E4DEA451EBCC2 /* Framewell */;
+			targetProxy = 20F40FD54CA7C4669DC93A91 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2698C3F50A830EE0701BC35E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Framewell/Framewell.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Framewell/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.fastmovingbytes.framewell;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		903AE1927B606F229A3549AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.fastmovingbytes.framewell.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Framewell.app/Contents/MacOS/Framewell";
+			};
+			name = Release;
+		};
+		AF759B05F5AD8D2FFE78E1F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Framewell/Framewell.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Framewell/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.fastmovingbytes.framewell;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		C82BDB427B8368ED01E3BBB8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.fastmovingbytes.framewell.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Framewell.app/Contents/MacOS/Framewell";
+			};
+			name = Debug;
+		};
+		EE0F72911EE07FE11F53CC01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 92TY4G7V4Z;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F9120C7559D46D5731144215 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 92TY4G7V4Z;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		21FB90AB177C9911E6FBAB03 /* Build configuration list for PBXNativeTarget "Framewell" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF759B05F5AD8D2FFE78E1F1 /* Debug */,
+				2698C3F50A830EE0701BC35E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		651165E6213A76B65E64FAF5 /* Build configuration list for PBXProject "Framewell" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0F72911EE07FE11F53CC01 /* Debug */,
+				F9120C7559D46D5731144215 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FFD5E188B7BE0A8C646B92F6 /* Build configuration list for PBXNativeTarget "FramewellTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C82BDB427B8368ED01E3BBB8 /* Debug */,
+				903AE1927B606F229A3549AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 12D6E80191173C3A9166C840 /* Project object */;
+}

@@ -30,6 +30,12 @@ Neues Release: `VERSION` und `package.json` erhöhen, committen, `node bin/build
 
 Alles liegt in `data/`: `accounts.json` (Konten, Mailzugang), `projects/`, `assets/`, `app/` (Updates). Für ein Backup diesen Ordner kopieren und vertraulich behandeln.
 
+## Mac-App
+
+`mac/` enthält eine eigenständige Mac-App (ab macOS 14) ohne Server, Konten und Docker. Sie benutzt den Editor aus `public/` mit, speichert Projekte in der eigenen Ablage und exportiert direkt in einen Ordner. Projekte der Web-Version übernimmt **Ablage → Aus der Web-Version importieren** (Ordner `data` wählen).
+
+    cd mac && xcodegen generate && open Framewell.xcodeproj
+
 ## Lizenz
 
 Framewell ist freie Software unter der **GNU Affero General Public License 3.0** ([`LICENSE`](LICENSE)), Copyright © 2026 Harry Nope und Mitwirkende.

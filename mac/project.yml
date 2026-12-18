@@ -1,0 +1,65 @@
+name: Framewell
+options:
+  bundleIdPrefix: de.fastmovingbytes
+  deploymentTarget: { macOS: "14.0" }
+  developmentLanguage: de
+settings:
+  base:
+    DEVELOPMENT_TEAM: 92TY4G7V4Z
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  Framewell:
+    type: application
+    platform: macOS
+    sources:
+      - path: Framewell
+      - { path: ../public, type: folder, buildPhase: resources }
+    entitlements:
+      path: Framewell/Framewell.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+        # WKWebView startet in der Sandbox nur mit diesem Recht. Die App selbst lädt nichts aus dem Netz.
+        com.apple.security.network.client: true
+    info:
+      path: Framewell/Info.plist
+      properties:
+        CFBundleDisplayName: Framewell
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: de
+        LSApplicationCategoryType: public.app-category.developer-tools
+        ITSAppUsesNonExemptEncryption: false
+        NSHumanReadableCopyright: © 2026 Harry Nope und Mitwirkende. AGPL-3.0
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.fastmovingbytes.framewell
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postBuildScripts:
+      - name: SwiftLint
+        basedOnDependencyAnalysis: false
+        script: |
+          # Xcode build scripts don't inherit the shell PATH, so add Homebrew (Apple Silicon + Intel).
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          if command -v swiftlint >/dev/null 2>&1; then
+            cd "$SRCROOT" && swiftlint lint --quiet
+          else
+            echo "warning: SwiftLint nicht installiert - brew install swiftlint"
+          fi
+  FramewellTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [FramewellTests]
+    dependencies: [{ target: Framewell }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.fastmovingbytes.framewell.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Framewell:
+    build: { targets: { Framewell: all, FramewellTests: [test] } }
+    test: { targets: [FramewellTests] }

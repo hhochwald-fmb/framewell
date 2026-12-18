@@ -1,19 +1,22 @@
 import * as M from './model.js';
-import { canBlur, drawScreen, loadFonts, loadImage, onImageLoad, preload } from './render.js';
+import { drawScreen, loadFonts, loadImage, onImageLoad, preload } from './render.js';
 import { encodePng, makeZip } from './export.js';
 import { app, call, dialog, guard, h, toast } from './ui.js';
-import { startAccounts, userBar } from './account.js';
+import { isLocal, startAccounts, userBar } from './account.js';
 
 const S = { p: null, sel: null, scr: 0, out: null, loc: null, zoom: 1, undo: [], redo: [] };
 
 async function upload(file) {
   const known = /\.(png|jpe?g|webp|ttf|otf|woff2?)$/i.test(file.name);
   const name = known ? file.name : `bild.${(file.type.split('/')[1] || '').replace('jpeg', 'jpg')}`;
-  return (await call(`/api/assets?name=${encodeURIComponent(name.replace(/^.*(?=\.)/, 'datei'))}`, { method: 'POST', body: file })).id;
+  return (await call(`/api/assets?name=${encodeURIComponent(name.replace(/^.*(?=\.)/, 'datei'))}`, { method: 'POST', body: await file.arrayBuffer() })).id;
 }
 function pick(accept, multiple = false) {
   return new Promise((ok) => {
-    const i = h('input', { type: 'file', accept, multiple, onchange: () => ok([...i.files]), oncancel: () => ok([]) });
+    const done = (files) => { i.remove(); ok(files); };
+    const i = h('input', { type: 'file', accept, multiple, hidden: true, onchange: () => done([...i.files]), oncancel: () => done([]) });
+    // Muss in der Seite hängen: Sonst räumt WebKit das Feld weg, während der Dateidialog offen ist, und die Auswahl geht verloren.
+    document.body.append(i);
     i.click();
   });
 }
@@ -247,7 +250,7 @@ function backgroundPanel(get, title, project) {
     bg.type !== 'image' && field('Farbe 1', bind(get, 'c1', 'color')), bg.type === 'gradient' && [field('Farbe 2', bind(get, 'c2', 'color')), field('Winkel', bind(get, 'angle', 'range', { min: 0, max: 360 }))],
     bg.type === 'image' && [field('Waagerecht', bind(get, 'px', 'range', { min: 0, max: 1, step: 0.01, def: 0.5 })), field('Senkrecht', bind(get, 'py', 'range', { min: 0, max: 1, step: 0.01, def: 0.5 })),
       field('Zoom', bind(get, 'zoom', 'range', { min: 1, max: 4, step: 0.05, def: 1 })), field('Abdunkeln', bind(get, 'dim', 'range', { min: 0, max: 0.8, step: 0.02, def: 0 })),
-      canBlur && field('Unschärfe', bind(get, 'blur', 'range', { min: 0, max: 1, step: 0.02, def: 0 }))],
+      field('Unschärfe', bind(get, 'blur', 'range', { min: 0, max: 1, step: 0.02, def: 0 }))],
     project && field('Durchlaufend', bind(get, 'pano', 'check'))];
 }
 async function chooseBackground(project) {
@@ -381,15 +384,21 @@ export async function renderFiles(project, outputIds, locales, onProgress = () =
 }
 function exportDialog() {
   const p = structuredClone(S.p), outs = h('fieldset', {}, h('legend', {}, 'Größen'), checks(outItems(p.outputs), p.outputs)), locs = h('fieldset', {}, h('legend', {}, 'Sprachen'), checks(p.locales.map((l) => [l, M.LOCALES[l]]), p.locales));
-  const warn = h('ul', { class: 'warnbox' }), go = h('button', { class: 'primary' }, 'ZIP herunterladen');
+  const warn = h('ul', { class: 'warnbox' }), label = isLocal() ? 'In Ordner sichern …' : 'ZIP herunterladen', go = h('button', { class: 'primary' }, label);
   const update = () => { const bad = M.findProblems(p, checked(outs), checked(locs)); warn.replaceChildren(...bad.map((b) => h('li', {}, b))); warn.hidden = !bad.length; go.disabled = !checked(outs).length || !checked(locs).length; };
   go.onclick = async () => {
     go.disabled = true;
     try {
+      // Mac-App: Ordner wählen lassen und die Bilder direkt dort ablegen
+      if (isLocal() && !(await call('/api/export/begin', { method: 'POST', body: JSON.stringify({ name: p.name }) })).ok) { go.disabled = false; return; }
       const files = await renderFiles(p, checked(outs), checked(locs), (n, t) => { go.textContent = `${n} von ${t}`; });
+      if (isLocal()) {
+        for (const f of files) await call(`/api/export/file?name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f.data });
+        await call('/api/export/end', { method: 'POST' }); d.close(); toast(`${files.length} Bilder exportiert.`); return;
+      }
       const url = URL.createObjectURL(makeZip(files)); h('a', { href: url, download: `${p.name.replace(/[^\p{L}\p{N} _-]/gu, '') || 'Screenshots'}.zip` }).click();
       setTimeout(() => URL.revokeObjectURL(url), 60000); d.close(); toast(`${files.length} Bilder exportiert.`);
-    } catch (e) { console.error(e); toast(`Export fehlgeschlagen: ${e.message}`); go.textContent = 'ZIP herunterladen'; go.disabled = false; }
+    } catch (e) { console.error(e); toast(`Export fehlgeschlagen: ${e.message}`); go.textContent = label; go.disabled = false; }
   };
   const d = dialog('Exportieren', outs, locs, warn, h('p', { class: 'hint' }, 'PNG ohne Transparenz, in exakter Größe.'), h('div', { class: 'right-row' }, h('button', { onclick: () => d.close() }, 'Abbrechen'), go));
   d.addEventListener('change', update); update();
@@ -414,3 +423,16 @@ addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setT
 for (const t of ['dragover', 'drop']) addEventListener(t, (e) => { if (e.target.type !== 'file') e.preventDefault(); });
 // Vor dem Verlassen des Editors (z. B. Zurück-Taste) erst speichern.
 startAccounts(home, async () => { if (S.p && await flush() === false) return false; S.p = null; return true; });
+// Schnittstelle für die Menüs und das Beenden der Mac-App
+window.framewell = {
+  flush: async () => (S.p ? await flush() !== false : true),
+  reload: guard(async () => { if (await window.framewell.flush()) await home(); }),
+  run(name) {
+    if (document.querySelector('dialog[open]')) return;
+    const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
+    if (name === 'undo' || name === 'redo') { if (typing) document.execCommand(name); else if (S.p) step(...(name === 'undo' ? [S.undo, S.redo] : [S.redo, S.undo])); return; }
+    if (name === 'new') { if (S.p) window.framewell.reload().then(newDialog); else newDialog(); return; }
+    if (!S.p) { toast('Öffne zuerst ein Projekt.'); return; }
+    if (name === 'import') chooseShots(); else if (name === 'export' && S.p.screens.length) exportDialog();
+  },
+};
