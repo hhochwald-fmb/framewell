@@ -30,6 +30,14 @@ Neues Release: `VERSION` und `package.json` erhöhen, committen, `node bin/build
 
 Alles liegt in `data/`: `accounts.json` (Konten, Mailzugang), `projects/`, `assets/`, `app/` (Updates). Für ein Backup diesen Ordner kopieren und vertraulich behandeln.
 
+## Lizenz
+
+Framewell ist freie Software unter der **GNU Affero General Public License 3.0** ([`LICENSE`](LICENSE)), Copyright © 2026 Harry Nope und Mitwirkende.
+
+- Du darfst Framewell kostenlos installieren, nutzen, weitergeben und verändern.
+- Wer eine **veränderte** Fassung anderen zur Nutzung anbietet (auch nur im Browser), muss deren Quellcode ebenfalls unter der AGPL zugänglich machen.
+- Es gibt keine Gewährleistung (siehe Abschnitte 15 und 16 der Lizenz).
+
 ## Entwicklung
 
 `npm test` (Node 22+). `public/render.js` zeichnet Vorschau und Export mit demselben Code, Ausgabegrößen und Vorlagen stehen in `public/model.js`.
