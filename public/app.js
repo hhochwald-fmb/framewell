@@ -1,8 +1,7 @@
 import * as M from './model.js';
 import { drawScreen, loadFonts, loadImage, onImageLoad, preload } from './render.js';
-import { encodePng, makeZip } from './export.js';
+import { encodePng } from './export.js';
 import { app, call, dialog, guard, h, toast } from './ui.js';
-import { isLocal, startAccounts, userBar } from './account.js';
 
 const S = { p: null, sel: null, scr: 0, out: null, loc: null, zoom: 1, undo: [], redo: [] };
 
@@ -76,7 +75,7 @@ async function home() {
           h('button', { class: 'danger', onclick: () => confirmDelete(p) }, 'Löschen'))));
   });
   app.replaceChildren(h('main', { class: 'home' },
-    h('header', {}, h('h1', {}, 'Framewell'), h('button', { class: 'primary', onclick: newDialog }, 'Neues Projekt'), userBar()),
+    h('header', {}, h('h1', {}, 'Framewell'), h('button', { class: 'primary', onclick: newDialog }, 'Neues Projekt')),
     cards.length ? h('div', { class: 'cards' }, cards) : h('div', { class: 'empty' }, h('h2', {}, 'Noch keine Projekte'), h('p', {}, 'Lege ein Projekt an und ziehe deine Screenshots hinein.'))));
 }
 function confirmDelete(p) {
@@ -384,20 +383,16 @@ export async function renderFiles(project, outputIds, locales, onProgress = () =
 }
 function exportDialog() {
   const p = structuredClone(S.p), outs = h('fieldset', {}, h('legend', {}, 'Größen'), checks(outItems(p.outputs), p.outputs)), locs = h('fieldset', {}, h('legend', {}, 'Sprachen'), checks(p.locales.map((l) => [l, M.LOCALES[l]]), p.locales));
-  const warn = h('ul', { class: 'warnbox' }), label = isLocal() ? 'In Ordner sichern …' : 'ZIP herunterladen', go = h('button', { class: 'primary' }, label);
+  const warn = h('ul', { class: 'warnbox' }), label = 'In Ordner sichern …', go = h('button', { class: 'primary' }, label);
   const update = () => { const bad = M.findProblems(p, checked(outs), checked(locs)); warn.replaceChildren(...bad.map((b) => h('li', {}, b))); warn.hidden = !bad.length; go.disabled = !checked(outs).length || !checked(locs).length; };
   go.onclick = async () => {
     go.disabled = true;
     try {
-      // Mac-App: Ordner wählen lassen und die Bilder direkt dort ablegen
-      if (isLocal() && !(await call('/api/export/begin', { method: 'POST', body: JSON.stringify({ name: p.name }) })).ok) { go.disabled = false; return; }
+      // Erst den Ordner wählen lassen, dann die Bilder direkt dort ablegen
+      if (!(await call('/api/export/begin', { method: 'POST', body: JSON.stringify({ name: p.name }) })).ok) { go.disabled = false; return; }
       const files = await renderFiles(p, checked(outs), checked(locs), (n, t) => { go.textContent = `${n} von ${t}`; });
-      if (isLocal()) {
-        for (const f of files) await call(`/api/export/file?name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f.data });
-        await call('/api/export/end', { method: 'POST' }); d.close(); toast(`${files.length} Bilder exportiert.`); return;
-      }
-      const url = URL.createObjectURL(makeZip(files)); h('a', { href: url, download: `${p.name.replace(/[^\p{L}\p{N} _-]/gu, '') || 'Screenshots'}.zip` }).click();
-      setTimeout(() => URL.revokeObjectURL(url), 60000); d.close(); toast(`${files.length} Bilder exportiert.`);
+      for (const f of files) await call(`/api/export/file?name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f.data });
+      await call('/api/export/end', { method: 'POST' }); d.close(); toast(`${files.length} Bilder exportiert.`);
     } catch (e) { console.error(e); toast(`Export fehlgeschlagen: ${e.message}`); go.textContent = label; go.disabled = false; }
   };
   const d = dialog('Exportieren', outs, locs, warn, h('p', { class: 'hint' }, 'PNG ohne Transparenz, in exakter Größe.'), h('div', { class: 'right-row' }, h('button', { onclick: () => d.close() }, 'Abbrechen'), go));
@@ -421,9 +416,8 @@ let resizeTimer;
 addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (S.p && !/TEXTAREA|INPUT/.test(document.activeElement?.tagName)) renderEditor(); }, 150); });
 // Dateien neben der Arbeitsfläche sollen nicht die Seite ersetzen.
 for (const t of ['dragover', 'drop']) addEventListener(t, (e) => { if (e.target.type !== 'file') e.preventDefault(); });
-// Vor dem Verlassen des Editors (z. B. Zurück-Taste) erst speichern.
-startAccounts(home, async () => { if (S.p && await flush() === false) return false; S.p = null; return true; });
-// Schnittstelle für die Menüs und das Beenden der Mac-App
+guard(home)();
+// Schnittstelle für die Menüs und das Beenden der App
 window.framewell = {
   flush: async () => (S.p ? await flush() !== false : true),
   reload: guard(async () => { if (await window.framewell.flush()) await home(); }),

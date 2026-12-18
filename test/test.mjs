@@ -1,18 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { promises as fs } from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { inflateSync } from 'node:zlib';
-import { execFileSync } from 'node:child_process';
-import { encodePng, makeZip } from '../public/export.js';
+import { encodePng } from '../public/export.js';
 import { guessFamily, makeProject, makeScreen, findProblems, outputSize, outputById, LAYOUTS, SETS, applySet, placeShots, findShot } from '../public/model.js';
 import { parseText } from '../public/render.js';
 
-const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'framewell-'));
-test.after(() => fs.rm(tmp, { recursive: true, force: true }));
 
-test('PNG ist RGB ohne Alpha und verlustfrei, ZIP ist gültig', async () => {
+test('PNG ist RGB ohne Alpha und verlustfrei', async () => {
   const w = 5, h = 3, px = Uint8Array.from({ length: w * h * 4 }, (_, i) => (i % 4 === 3 ? 255 : (i * 37) % 256));
   const png = await encodePng(px, w, h), v = new DataView(png.buffer);
   assert.equal(v.getUint32(16), w); assert.equal(v.getUint32(20), h); assert.equal(png[25], 2);
@@ -20,9 +14,6 @@ test('PNG ist RGB ohne Alpha und verlustfrei, ZIP ist gültig', async () => {
   for (let y = 0; y < h; y++) for (let x = 0, c = [0, 0, 0]; x < w; x++) for (let k = 0; k < 3; k++) {
     c[k] = (c[k] + raw[y * (w * 3 + 1) + 1 + x * 3 + k]) & 255; assert.equal(c[k], px[(y * w + x) * 4 + k]);
   }
-  const zip = path.join(tmp, 'a.zip');
-  await fs.writeFile(zip, Buffer.from(await makeZip([{ name: 'de-DE/ä/01.png', data: png }, { name: 'b/02.png', data: png }]).arrayBuffer()));
-  assert.match(execFileSync('unzip', ['-t', zip]).toString(), /No errors/);
 });
 test('Modell', () => {
   assert.equal(guessFamily(1206, 2622), 'iphone'); assert.equal(guessFamily(2266, 1488), 'ipad'); assert.equal(guessFamily(2880, 1800), 'mac'); assert.equal(guessFamily(750, 1334), 'iphone');

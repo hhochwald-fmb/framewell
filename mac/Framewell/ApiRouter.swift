@@ -35,7 +35,7 @@ struct ApiRequest: Sendable {
     }
 }
 
-/// Beantwortet die Anfragen der Oberfläche, die in der Web-Version der Server übernimmt.
+/// Beantwortet die Anfragen der Oberfläche, die sie über das eigene Schema stellt.
 struct ApiRouter: Sendable {
     let store: ProjectStore
     var resources: URL? = Bundle.main.resourceURL?.appending(path: "public")
@@ -64,8 +64,6 @@ struct ApiRouter: Sendable {
 
     private func api(_ request: ApiRequest, _ parts: [String]) throws -> ApiResponse {
         switch (request.method, parts.first, parts.count) {
-        case ("GET", "state", 1):
-            return .json(["version": "mac", "local": true])
         case ("GET", "projects", 1):
             return .json(try store.list())
         case ("PUT", "projects", 2):

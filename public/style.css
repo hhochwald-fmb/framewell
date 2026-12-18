@@ -34,10 +34,5 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);c
 .wide{width:100%;margin-bottom:6px}.start{width:min(900px,100%);margin:0 auto}.start h2{margin:0}dialog.big{width:min(940px,94vw)}
 .sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.set{padding:12px;border-radius:12px;text-align:left;overflow:hidden}.set .thumbs{display:flex;gap:4px;height:150px;margin-bottom:10px;align-items:center}.set canvas{height:150px;border-radius:5px;flex:none}.set.land canvas{height:76px}
 .wide.gap{margin-top:10px}
-
-.auth{max-width:420px;margin:0 auto;padding:9vh 20px 30px}.brand{font-size:26px;font-weight:700;margin-bottom:16px}.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}.box h1{font-size:20px;margin:0 0 12px}.box h2{font-size:16px;margin:0 0 8px}
-.form{display:grid;gap:12px;justify-items:start;max-width:560px}.fld{display:grid;gap:4px;width:100%}.fld span{font-weight:600;font-size:13px}.fld small{color:var(--mute)}.fld input,.fld select{padding:8px 10px;width:100%}label.c{display:flex;gap:8px;align-items:center}.err{color:var(--warn);margin:0}.err:empty{display:none}
-.links,.legal{display:flex;gap:18px;margin:16px 0 0}a{color:var(--acc)}.narrow{max-width:640px}.prose{white-space:pre-wrap;overflow-wrap:anywhere}.text{max-width:760px}.badge{background:#b91c1c;color:#fff;border-radius:9px;padding:0 7px;margin-left:6px;font-size:12px}.tag{background:var(--acc-soft);border-radius:6px;padding:1px 7px;margin-left:8px;font-size:12px}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:18px}.tabs button{border:0;background:none;border-radius:0;padding:9px 12px;border-bottom:2px solid transparent}.tabs .on{border-color:var(--acc);font-weight:600}.gap{margin:14px 0}
-.user{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}.user .hint{margin:2px 0 0}.panel table{border-collapse:collapse;width:100%}.panel td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top}[hidden]{display:none!important}
+[hidden]{display:none!important}
 input[type=range]{margin:0}
